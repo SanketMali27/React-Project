@@ -1,0 +1,161 @@
+.services {
+  padding: 3.25rem 0 5rem;
+  opacity: 0;
+  transform: translateY(42px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  width: min(1180px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.headingWrap {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.heading {
+  font-size: clamp(2.8rem, 5vw, 4.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.08em;
+  max-width: 520px;
+}
+
+.canPill {
+  display: inline-block;
+  padding: 0.02em 0.18em 0.12em;
+  border-radius: 999px;
+  background: rgba(200, 240, 216, 0.88);
+}
+
+.offerUnderline {
+  background:
+    linear-gradient(180deg, transparent 68%, var(--color-yellow) 68% 82%, transparent 82%);
+}
+
+.redCurve {
+  position: absolute;
+  right: 0;
+  top: -0.6rem;
+  width: 210px;
+  color: var(--color-coral);
+  animation: sway 9s ease-in-out infinite alternate;
+}
+
+.list {
+  border-top: 1px solid rgba(16, 20, 31, 0.18);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px 1fr 40px;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.7rem 1rem;
+  border-bottom: 1px solid rgba(16, 20, 31, 0.18);
+  transition: background-color 250ms ease, transform 250ms ease;
+}
+
+.row:hover {
+  background: rgba(200, 240, 216, 0.28);
+}
+
+.label {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: rgba(16, 20, 31, 0.55);
+}
+
+.titleWrap {
+  position: relative;
+}
+
+.title {
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  letter-spacing: -0.06em;
+}
+
+.preview {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  width: 110px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.75);
+  transition: opacity 250ms ease, transform 250ms ease;
+  pointer-events: none;
+}
+
+.row:hover .preview {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.arrow {
+  justify-self: end;
+  font-size: 1.8rem;
+  transition: transform 250ms ease;
+}
+
+.row:hover .arrow {
+  transform: translateX(8px);
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(12px) rotate(6deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .arrow {
+    justify-self: start;
+  }
+
+  .preview {
+    right: 0;
+    width: 92px;
+  }
+}
+
+@media (max-width: 767px) {
+  .services {
+    padding: 2rem 0 3.6rem;
+  }
+
+  .container {
+    width: min(100% - 1.5rem, 1180px);
+  }
+
+  .redCurve {
+    display: none;
+  }
+
+  .row {
+    padding-inline: 0.25rem;
+  }
+
+  .preview {
+    display: none;
+  }
+}

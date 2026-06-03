@@ -1,0 +1,125 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(14px);
+}
+
+.inner {
+  width: min(1180px, calc(100% - 3rem));
+  margin: 0 auto;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.logo {
+  font-size: 2rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.desktopLinks {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  font-size: 0.96rem;
+}
+
+.link,
+.mobileLink {
+  position: relative;
+  color: var(--color-text);
+}
+
+.link::after,
+.mobileLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.38rem;
+  width: 100%;
+  height: 2px;
+  background: var(--color-purple);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.link:hover::after,
+.mobileLink:hover::after {
+  transform: scaleX(1);
+}
+
+.menuButton {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+}
+
+.menuButton span {
+  width: 19px;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.menuOpen span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menuOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuOpen span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobilePanel {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .desktopLinks {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .mobilePanel {
+    display: grid;
+    gap: 1rem;
+    width: min(1180px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 0 0 1.25rem;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 240ms ease, opacity 240ms ease;
+  }
+
+  .mobileVisible {
+    max-height: 18rem;
+    opacity: 1;
+  }
+
+  .mobileLink {
+    width: fit-content;
+    font-size: 1rem;
+  }
+}

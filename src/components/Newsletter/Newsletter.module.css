@@ -1,0 +1,119 @@
+.newsletter {
+  position: relative;
+  background: var(--color-footer-bg);
+  padding: 5.5rem 0 3rem;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(42px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  position: relative;
+  width: min(1180px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.copy h2 {
+  max-width: 680px;
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  line-height: 0.93;
+  letter-spacing: -0.08em;
+}
+
+.copy p {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: rgba(16, 20, 31, 0.72);
+}
+
+.button {
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #0d0d0d;
+  color: var(--color-white);
+  font-size: 1rem;
+  box-shadow: 0 16px 30px rgba(13, 13, 13, 0.12);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 20px 34px rgba(13, 13, 13, 0.18);
+}
+
+.redDoodle {
+  position: absolute;
+  left: 14%;
+  top: -0.5rem;
+  width: 150px;
+  color: var(--color-coral);
+  animation: sway 10s ease-in-out infinite alternate;
+}
+
+.purpleBlob {
+  position: absolute;
+  right: 4%;
+  top: 5rem;
+  width: 170px;
+  height: 170px;
+  background: var(--color-purple);
+  border-radius: 58% 42% 64% 36% / 38% 39% 61% 62%;
+  clip-path: polygon(42% 0, 100% 14%, 70% 100%, 0 78%, 10% 24%);
+  opacity: 0.92;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(14px) rotate(12deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(16px) translateY(12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .newsletter {
+    padding: 3.4rem 0 2rem;
+  }
+
+  .container {
+    width: min(100% - 1.5rem, 1180px);
+  }
+
+  .copy p {
+    font-size: 0.98rem;
+  }
+
+  .redDoodle,
+  .purpleBlob {
+    display: none;
+  }
+}
